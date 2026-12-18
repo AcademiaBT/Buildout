@@ -1,0 +1,76 @@
+
+> the-buildout@1.0.0 test
+> node --test metrics.test.mjs engine.test.mjs analytics.test.mjs
+
+TAP version 13
+# Subtest: empty overview
+ok 1 - empty overview
+  ---
+  duration_ms: 1.503007
+  type: 'test'
+  ...
+# Subtest: aggregate and missing values
+ok 2 - aggregate and missing values
+  ---
+  duration_ms: 0.437108
+  type: 'test'
+  ...
+# Subtest: prompt dynamic brief
+ok 3 - prompt dynamic brief
+  ---
+  duration_ms: 8.532808
+  type: 'test'
+  ...
+# Subtest: skill dynamic brief
+ok 4 - skill dynamic brief
+  ---
+  duration_ms: 0.400634
+  type: 'test'
+  ...
+# Subtest: agent dynamic brief
+ok 5 - agent dynamic brief
+  ---
+  duration_ms: 0.237211
+  type: 'test'
+  ...
+# Subtest: sharepoint dynamic brief
+ok 6 - sharepoint dynamic brief
+  ---
+  duration_ms: 0.214117
+  type: 'test'
+  ...
+# Subtest: form dynamic brief
+ok 7 - form dynamic brief
+  ---
+  duration_ms: 0.552348
+  type: 'test'
+  ...
+# Subtest: original screenshot
+ok 8 - original screenshot
+  ---
+  duration_ms: 1.171034
+  type: 'test'
+  ...
+# Subtest: empty steps
+ok 9 - empty steps
+  ---
+  duration_ms: 0.198314
+  type: 'test'
+  ...
+# Subtest: progress screenshot
+ok 10 - progress screenshot
+  ---
+  duration_ms: 1.713348
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 121.689283
+
+Build: blocat — dependențele npm nu sunt disponibile offline (ENOTCACHED). SQL și browser: nevalidate.

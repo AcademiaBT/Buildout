@@ -1,0 +1,2 @@
+# Administrator
+Cont permanent, rol acordat din SQL Editor conform ghidului. Manage workshops > Administration · Prompt templates permite editarea și salvarea celor cinci șabloane. Păstrează o copie înainte de editare. Nu introduce date confidențiale în șabloane. Gestionarea conturilor se face momentan în Supabase Authentication; nu există interfață completă pentru utilizatori. Scenariile personale rămân private. Verifică accesul cu un cont obișnuit înainte de lansare.

@@ -1,0 +1,2 @@
+# Facilitator
+Autentifică-te cu un cont permanent. Manage workshops > Create workshop > Add room. Copiază codul și transmite-l numai participanților autorizați. Refresh teams and requests actualizează lista. Open deschide scenariul echipei; Resolve marchează solicitarea rezolvată. Close joining oprește intrările noi, nu revocă accesul existent. Evită editarea simultană a aceluiași scenariu; coordonează un editor principal.

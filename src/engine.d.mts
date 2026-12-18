@@ -1,0 +1,1 @@
+export function buildBrief(template:string,a:{type:string;title:string;body:string;settings:Record<string,string>},p:{title:string;description:string;trigger_text:string;result_text:string;frequency:string},v:{rounds:number;minutes:number;people:number;priority:string},steps:{position:number;description:string;tools:string[]}[]):string;

@@ -1,0 +1,4 @@
+import {test} from 'node:test'; import assert from 'node:assert/strict'; import {metrics,progress} from './metrics.mjs';
+test('original screenshot',()=>{const m=metrics({minutes:1200,rounds:1,people:2,steps:Array.from({length:13},(_,i)=>({ai:i<4}))});assert.equal(m.monthly,40);assert.equal(m.annual,480);assert.equal(m.assisted.toFixed(1),'12.3');});
+test('empty steps',()=>assert.equal(metrics({minutes:60,rounds:1,people:1,steps:[]}).assisted,0));
+test('progress screenshot',()=>{const steps=Array.from({length:13},(_,i)=>({id:i,ai:i<4,tools:['Excel']}));const p=progress({description:'test',frequency:'monthly',trigger:'start',result:'end',priority:'quality',minutes:1200,rounds:1,people:2,timeUse:'partners',reuse:'maybe',steps,assets:steps.slice(0,4).map(x=>({stepIds:[x.id],status:'draft'}))});assert.deepEqual(p.groups,[100,80,100,50]);assert.equal(p.percent,74);});
