@@ -47,3 +47,11 @@ Rulează și 004_hardening.sql după migrările anterioare. Restricționează mo
 
 ## v1.0
 Pachet de acceptanță, documentație actualizată, restricții SQL suplimentare și protecție la îmbinarea rândurilor lipsă.
+
+## v1.0 — corecție instalare Supabase (006)
+- Adăugată migrarea idempotentă 006_api_permissions.sql pentru permisiunile Data API explicite, inclusiv citirea scenariilor și sesiunilor. Normalizează drepturile la nivel de tabel pentru rolurile clientului, păstrează actualizările pe coloane și politicile RLS existente.
+- Ghidurile de instalare, depanare și acceptanță actualizate; aplicația React și seed-ul au rămas neschimbate.
+- Migrarea nu a fost validată pe un server Supabase live.
+
+## v1.1 RC — Studio
+Interfață distinctă responsive, navigare explicită, i18n, identitate, generator cu previzualizare și export separat, raport vizual, analytics, revizii optimiste și răspunsuri facilitator. Migrarea 007 aditivă, compatibilă cu 006. Vezi REGISTRU_v1.1.md pentru limite.

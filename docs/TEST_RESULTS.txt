@@ -74,3 +74,12 @@ ok 10 - progress screenshot
 # duration_ms 121.689283
 
 Build: blocat — dependențele npm nu sunt disponibile offline (ENOTCACHED). SQL și browser: nevalidate.
+
+Verificare corecție 006: testele unitare Node au fost reexecutate (10/10). Validarea SQL pe un proiect Supabase real rămâne de efectuat. Codul React nu a fost modificat.
+
+--- v1.1 RC ---
+Build TypeScript + Vite: PASS (variabile publice fictive).
+Teste unitare: 14/14 PASS.
+SQL: PASS în PGlite local, migrări 001–007 + seed, reaplicare 007, revision/stale write, duplicare, RLS izolare, reply facilitator. Script: tests/sql-smoke.mjs.
+Browser: PASS în Chromium headless, API Supabase simulat, workspace/editor/asset preview/readout/RO și mobil fără overflow; fără page errors.
+Supabase live, multiplayer pe două dispozitive, export PDF tipărit și accesibilitate completă: nevalidate.

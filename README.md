@@ -1,11 +1,12 @@
-# The Buildout v1.0 — pachet pentru acceptanță
+# The Buildout / Studio 1.1 — Release candidate
 
-**Versiune pentru testare, nu pentru producție.** Nu necesită Node.js local. Urmează [ghidul de instalare](docs/INSTALARE.md), apoi [QA](QA.md). Istoricul versiunilor: [CHANGELOG](docs/CHANGELOG.md).
+Actualizare a versiunii 1.0, cu interfață proprie, bilingvă și responsive. Nu este necesară reinstalarea bazei de date.
 
-- React + TypeScript + Vite; Supabase Auth/PostgreSQL; GitHub Actions și Vercel.
-- Workshop și spațiu individual; patru etape; cinci editoare; raport PDF prin imprimare; bibliotecă și indicatori.
-- Salvare manuală; notificări Realtime fără îmbinare automată. Traducere parțială RO/EN.
-- Nu folosi date reale înainte de validarea build-ului, SQL, RLS și testelor multiutilizator.
-- Manuale: [administrator](docs/ADMIN.md), [facilitator](docs/FACILITATOR.md), [participant](docs/PARTICIPANT.md).
+- **Actualizare:** [docs/ACTUALIZARE_v1.1.md](docs/ACTUALIZARE_v1.1.md)
+- **Instalare nouă:** [docs/INSTALARE.md](docs/INSTALARE.md)
+- **Acceptanță:** [QA.md](QA.md)
+- **Registrul celor 11 cerințe:** [docs/REGISTRU_v1.1.md](docs/REGISTRU_v1.1.md)
 
-Documente suplimentare: [specificația actualizată](docs/MASTER_v1.1.md), [depanare](docs/DEPANARE.md). Migrarea 005 este inclusă în ghid. Această livrare nu certifică utilizarea în producție.
+Necesită migrarea 007 înainte de deploy. Nu distribui public linkurile de workshop sau date reale înainte de validarea Supabase live. Nu se includ chei, fișiere .env, node_modules ori datele pilotului. Folosește cheia publică Supabase, niciodată service_role în client. Nu se integrează API AI; instrucțiunile se transferă către Copilot/Forms prin clipboard.
+
+Compilarea și testele locale nu înlocuiesc acceptanța pe serviciul real.

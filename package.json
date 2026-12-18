@@ -1,12 +1,12 @@
 {
   "name": "the-buildout",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "node --test metrics.test.mjs engine.test.mjs analytics.test.mjs"
+    "test": "node --test metrics.test.mjs engine.test.mjs analytics.test.mjs collaboration.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.0",

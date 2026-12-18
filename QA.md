@@ -1,11 +1,18 @@
-# Checklist de acceptanță (neexecutat live)
-1. GitHub Actions: npm install, npm test, npm run build; toate verzi.
-2. Supabase nou: execută 001–004 și seed, activează email și anonymous auth cu CAPTCHA/rate limiting.
-3. Două conturi permanente: fiecare vede doar scenariile proprii; încercările directe REST de acces la UUID străin nu returnează date.
-4. Două echipe: participanții nu citesc scenariile celeilalte echipe și nu pot modifica rolurile sau apartenența direct prin REST.
-5. Facilitator: creează workshop, echipe, închide accesul, rezolvă solicitări. Participant nou nu intră după închidere.
-6. Admin: numai contul desemnat poate edita șabloanele; conturile obișnuite nu pot modifica is_admin.
-7. Editor: modifică descrierea, adaugă pas, verifică păstrarea descrierii locale; salvează și reîncarcă. Repetă pentru asset-uri.
-8. Testează două editoare simultane: notificarea apare, nu presupune îmbinare automată. Evită editarea aceluiași câmp simultan.
-9. Verifică toate cele cinci generatoare, clipboard Forms exact, export Markdown, print PDF.
-10. Verifică mobil, logout, expirarea sesiunii, erori de rețea, arhivare/restaurare și duplicare.
+# Acceptanță v1.1 RC (pe proiect de test)
+
+- [ ] SQL: migrările 001–007 + seed pe un proiect nou; alternativ 006 dacă lipsește și 007 pe pilotul existent. Verifică păstrarea workshopurilor/scenariilor.
+- [ ] GitHub CI: npm test și npm run build.
+- [ ] RO/EN: antet, meniu, facilitator, learner, editor, raport; reîncărcarea păstrează limba.
+- [ ] Acces: participant nou, cod greșit/închis, revenire în echipa proprie, cont permanent, scenariu personal.
+- [ ] Două echipe: a doua echipă nu vede scenariile/solicitările primei; verifică și REST folosind tokenurile proprii, nu service_role.
+- [ ] Două persoane în aceeași echipă: participare, modificare descriere, salvare; colegul fără editări vede automat modificarea. Creează o editare locală în al doilea browser, salvează de pe primul; al doilea păstrează textul, semnalează conflict și nu poate suprascrie. Testează și conflictul între verificare și salvare (revizie).
+- [ ] Adaugă/editează/șterge pas, valori, asset, coverage. Salvează înaintea schimbărilor structurale.
+- [ ] Verifică solicitare, răspuns, rezolvarea și actualizare automată în ambele browsere.
+- [ ] Duplicare, arhivare, restaurare; copia nu este validată automat; final asset nu este copiat.
+- [ ] Testează cele cinci generatoare, previzualizarea, clipboardul și fișierele complete; rezultatul final lipit manual exclude conținutul final din brief.
+- [ ] Citire raport, indicatori, previzualizare PDF și paginare.
+- [ ] Analiză separat, căutare/tip/status, copie inclusă/exclusă și acces direct la asset.
+- [ ] Testează mobil, tastatură, contrast, refresh, deconectare/reconectare, expirare token, lipsa rețelei.
+- [ ] Verifică rolurile/izolarea la nivel server și limitele de acces anti-abuz; nu distribui public înainte de completarea acceptanței. Clientul nu integrează CAPTCHA.
+
+SQL smoke local (opțional, nu conectează Supabase): `npm install --no-save @electric-sql/pglite`, apoi `node tests/sql-smoke.mjs`. Scriptul simulează JWT și rolurile printr-un PostgreSQL local; nu verifică serviciul Auth / PostgREST / Realtime real.

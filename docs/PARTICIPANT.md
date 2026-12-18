@@ -1,2 +1,4 @@
+> **v1.1 RC:** Acest ghid descrie fluxul inițial v1.0; pentru noua navigare, salvare și colaborare consultă [ACTUALIZARE_v1.1.md](ACTUALIZARE_v1.1.md) și [QA.md](../QA.md). Denumirile unor butoane diferă.
+
 # Participant
 Join a workshop: introdu numele și codul de șase caractere, apoi selectează echipa. Pentru proiecte personale folosește My workspace și un cont permanent. Creează scenariul, completează Process, Map the process, Value & strategy, Build the asset. Salvează explicit fiecare secțiune, pas și asset. Alege tipul asset-ului, asociază pașii AI, completează instrucțiunile și testează în Copilot/Forms. Nu trimite date confidențiale către servicii externe. Readout > Print / Save as PDF exportă starea curentă, inclusiv eventuale modificări nesalvate. Dacă apare notificare de modificare la distanță, coordonează-te cu echipa înainte de reîncărcare. Nu există îmbinare automată.
