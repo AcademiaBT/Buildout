@@ -1,0 +1,75 @@
+name: Deploy The Buildout to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Build and verify public Supabase configuration
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          node --input-type=module <<'JS'
+          const url = process.env.VITE_SUPABASE_URL || '';
+          const key = process.env.VITE_SUPABASE_ANON_KEY || '';
+          let validUrl = false;
+          try {
+            const parsed = new URL(url);
+            validUrl = parsed.protocol === 'https:' && !parsed.username && !parsed.password && !parsed.search && !parsed.hash && !url.includes('YOUR_PROJECT');
+          } catch {}
+          if (!validUrl) throw new Error('Set VITE_SUPABASE_URL to the HTTPS project URL.');
+          let publicKey = /^sb_publishable_[A-Za-z0-9_-]+$/.test(key);
+          if (!publicKey) {
+            try {
+              const parts = key.split('.');
+              publicKey = parts.length === 3 && JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')).role === 'anon';
+            } catch {}
+          }
+          if (!publicKey) throw new Error('Use only the Supabase public anon/publishable key in VITE_SUPABASE_ANON_KEY.');
+          JS
+          npm run build -- --base="${PAGES_BASE_PATH%/}/"
+      - name: Upload compiled site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
