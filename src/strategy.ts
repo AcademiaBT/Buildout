@@ -9,4 +9,4 @@ export const defaultStrategies=(ro:boolean):Strategy[]=>ro?[
  {key:'quality',title:'Quality and customer experience',description:'Improve service quality and outcomes.'}
 ];
 
-export function strategyLabel(value:string|null|undefined,ro:boolean){return defaultStrategies(ro).find(x=>x.key===value)?.title??value??'—'}
+export function strategyLabel(value:string|null|undefined,ro:boolean,strategies:Strategy[]=defaultStrategies(ro)){return strategies.find(x=>(x.key??x.title)===value)?.title??value??'—'}
