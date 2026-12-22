@@ -39,7 +39,9 @@ def route(r):
  if req.method=='PATCH':
   for x in selected:x.update(req.post_data_json);x['revision']=x.get('revision',0)+1
  elif req.method=='POST':
-  x={'id':'new-step','description':'','ai':False,'tools':[],'revision':0,**req.post_data_json};rows.append(x);selected=[x]
+  payload=req.post_data_json; selected=[]
+  for item in (payload if isinstance(payload,list) else [payload]):
+   x={'id':f'{table}-{len(rows)}','description':'','ai':False,'tools':[],'revision':0,'status':'draft','body':'','settings':{},**item};rows.append(x);selected.append(x)
  elif req.method=='DELETE':
   for x in selected:rows.remove(x)
  if table=='process_steps':selected=sorted(selected,key=lambda x:x['position'])
@@ -68,6 +70,25 @@ with sync_playwright() as pw:
  page.get_by_text('Estimate opportunity',exact=True).wait_for()
  assert page.get_by_text('100.0 h',exact=True).count()>0
  assert page.get_by_text('1,200.0 h',exact=True).count()==0 # formatting remains numeric without thousands separators
+ page.get_by_role('button',name='Save and continue →').click()
+ page.get_by_text('Workflow and solutions',exact=True).wait_for()
+ page.locator('.coverage-list li').first.get_by_role('button',name='+ Add / link asset').click()
+ dialog=page.locator('dialog')
+ assert dialog.get_by_role('checkbox').first.is_checked()
+ assert dialog.get_by_role('checkbox').last.is_disabled()
+ dialog.get_by_role('checkbox').nth(1).check()
+ dialog.get_by_role('button',name='Create asset',exact=True).click()
+ page.get_by_text('Prompt · Asset editor',exact=True).wait_for()
+ assert len(tables['asset_steps'])==2
+ page.get_by_label('Goal',exact=True).fill('Generate a clear summary')
+ page.wait_for_timeout(1400)
+ page.get_by_role('button',name='Preview generated brief').click()
+ assert 'Generate a clear summary' in page.get_by_label('Generated brief',exact=True).input_value()
+ page.get_by_role('button',name='Save & close').click()
+ page.get_by_role('button',name='Save and continue →').click()
+ page.get_by_text('Potential AI-assisted work per month').wait_for()
+ assert page.locator('.coverage-list li').count()==14
+ page.pdf(path=str(ROOT/'test-readout.pdf'),format='A4',print_background=True)
  page.get_by_role('button',name='Help / Manual').click()
  page.get_by_text('Help center',exact=True).wait_for()
  page.get_by_role('button',name='Close',exact=True).click()
