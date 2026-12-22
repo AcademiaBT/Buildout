@@ -53,3 +53,24 @@ button.access-option.active span{color:#315d59}
 button.access-option:hover:not(:disabled){background:#f0f7f5;border-color:#69a99c;color:#10534f}
 button.access-option.active:hover:not(:disabled){background:#e1f1ec;border-color:#176b66}
 @media(max-width:480px){.access-options{grid-template-columns:1fr}button.access-option{min-height:0;padding:12px 14px}button.access-option.active{padding:11px 13px}}
+
+/* Studio v1.2: scenario navigation and compact workflow */
+.editor-layout{display:grid;grid-template-columns: minmax(210px,260px) minmax(0,1fr);align-items:start;gap:20px}
+.editor-layout fieldset{min-width:0;margin:0;padding:0;border:0}
+.scenario-map{position:sticky;top:80px;background:#fff;border:1px solid #dfe7e5;border-radius:14px;padding:14px;max-height:calc(100vh - 100px);overflow:auto}
+.scenario-map summary{font-weight:700;margin-bottom:12px;cursor:pointer}
+.map-group{padding:9px 5px;border-bottom:1px solid #e7eceb}.map-group.current{background:#edf6f3;border-radius:8px}
+.map-group button{display:flex;width:100%;justify-content:space-between;text-align:left;gap:8px;border:0;background:transparent;padding:7px;min-height:36px;color:#163d3b}
+.map-group .criterion{font-size:.84rem;justify-content:flex-start;font-weight:400}.map-group progress{height:5px;width:100%;accent-color:#196761}
+.next-action{width:100%;margin-top:12px;border-color:#196761;color:#196761}
+.editor-footer{border-top:1px solid #dfe7e5;margin-top:16px;padding:16px 0}
+.compact-step{padding:12px!important;margin:8px 0!important}.compact-step textarea{min-height:54px!important;resize:vertical}
+.tool-tags{flex:1;min-width:0}.tool-tags .row{flex-wrap:wrap}.tool-chip{background:#e8f2ef!important;color:#215c55;border-radius:20px!important;padding:5px 10px!important;min-height:32px!important}
+.add-step{width:100%;border:1px dashed #28776e;color:#155d56;margin:12px 0;background:#f5fbf9}
+.help-example{background:#f1f7f5;border:1px solid #dbeae5;padding:12px;border-radius:10px;margin:12px 0}
+.strategies{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.strategy-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;padding:14px!important;min-height:88px}.strategy-card small{font-weight:400}
+.strategy-card.active{background:#175f59;color:white;border-color:#175f59}.strategy-card.active small{color:white}
+.strategy-edit{border:1px solid #dfe7e5;border-radius:10px;padding:12px}.help-center details{border-top:1px solid #dfe7e5;padding:12px 0}.help-center summary{cursor:pointer;font-weight:600}.version{color:#5d7470;text-align:right;font-size:.75rem;margin-bottom:8px}
+@media(max-width:850px){.editor-layout{grid-template-columns:minmax(0,1fr)}.scenario-map{position:static;max-height:300px}.scenario-map .map-group{padding:3px}.scenario-map .criterion{padding:4px}.strategies{grid-template-columns:1fr}}
+@media print{.editor-layout{display:block}.editor-layout fieldset{display:block}.scenario-map{display:none!important}}
