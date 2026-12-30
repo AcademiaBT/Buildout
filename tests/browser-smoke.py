@@ -27,6 +27,10 @@ def route(r):
  if '/auth/v1/user' in u.path:respond(user);return
  if '/rpc/' in u.path:
   if u.path.endswith('/is_admin'):respond(False)
+  elif u.path.endswith('/can_facilitate'):respond(True)
+  elif u.path.endswith('/workshop_roster'):respond([])
+  elif u.path.endswith('/create_workshop_v14'):
+   body=req.post_data_json; wid='workshop-demo'; rooms=[{'id':f'team-{i}','name':n,'session_id':wid,'scenarios':[]} for i,n in enumerate(body['p_teams'])]; tables['teams'].extend(rooms);tables['sessions'].append({'id':wid,'name':body['p_name'],'code':'ABCDEF','active':body['p_open'],'archived':False,'strategy_options':body['p_priorities'],'description':body['p_description'],'example_process':body['p_example'],'workshop_date':body['p_date'],'launched_at':None,'teams':rooms,'session_members':[]});respond(wid)
   elif u.path.endswith('/scenario_guidance'):respond({'priorities':[],'example':'Sample workflow'})
   elif u.path.endswith('/swap_steps'):
    body=req.post_data_json; a=next(x for x in steps if x['id']==body['p_a']);b=next(x for x in steps if x['id']==body['p_b']);a['position'],b['position']=b['position'],a['position'];a['revision']+=1;b['revision']+=1;respond(None)
@@ -48,7 +52,7 @@ def route(r):
  single='object+json' in req.headers.get('accept','')
  respond(selected[0] if single and selected else (None if single else selected))
 with sync_playwright() as pw:
- browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ browser=pw.chromium.launch(**({'executable_path':os.environ['PLAYWRIGHT_CHROMIUM_EXECUTABLE']} if os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE') else {}),args=['--no-sandbox'])
  page=browser.new_page(viewport={'width':1360,'height':900})
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.route('https://**/*',route)
@@ -96,5 +100,23 @@ with sync_playwright() as pw:
  assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+2'),page.evaluate('document.documentElement.scrollWidth')
  assert not errors,errors
  print('PASS: simulated sign-in, editor navigation, autosave, 13+ steps, add, reorder, metrics, help, mobile no overflow')
+ page.set_viewport_size({'width':1360,'height':900})
+ page.get_by_role('button',name='Back to workspace').click()
+ page.get_by_role('button',name='Workshops',exact=True).click()
+ page.get_by_role('button',name='+ New workshop',exact=True).click()
+ page.get_by_label('Workshop name',exact=True).fill('Workshop demo')
+ page.get_by_role('button',name='Continue',exact=True).click()
+ page.get_by_role('button',name='Generate 2',exact=True).click()
+ page.get_by_role('button',name='Continue',exact=True).click()
+ page.get_by_role('button',name='Continue',exact=True).click()
+ page.get_by_role('button',name='Create workshop',exact=True).click()
+ page.get_by_text('Invitation code: ABCDEF',exact=True).wait_for()
+ assert tables['sessions'][0]['active'] is False
+ page.get_by_role('button',name='All workshops').click()
+ page.get_by_role('button',name='Manage workshop →').wait_for()
+ page.set_viewport_size({'width':390,'height':844});page.wait_for_timeout(300)
+ assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+2')
+ print('PASS: simulated v1.4 wizard draft and catalog')
+
  browser.close()
 server.shutdown()

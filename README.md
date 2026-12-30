@@ -13,3 +13,6 @@ Compilarea și testele locale nu înlocuiesc acceptanța pe serviciul real.
 
 ## v1.2 RC
 Consultă ACTUALIZARE_v1.2.md, QA_v1.2.md și docs/STATUS_v1.2.md. Manuale actualizate: docs/FACILITATOR_v1.2.md și docs/PARTICIPANT_v1.2.md.
+
+## v1.4 RC
+Installation: ACTUALIZARE_v1.4.md. QA: QA_v1.4.md. Requirements: docs/MASTER_v1.4.md. Migration 009 required; test on staging first.
