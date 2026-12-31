@@ -1,0 +1,84 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> the-buildout@1.5.0-rc.1 build
+> tsc --noEmit && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 86 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.35 kB │ gzip:  0.26 kB
+dist/assets/index-DVk8PF3t.css   21.56 kB │ gzip:  5.37 kB
+dist/assets/index-CAda4nPI.js   169.78 kB │ gzip: 55.38 kB
+✓ built in 1.05s
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> the-buildout@1.5.0-rc.1 test
+> node --test metrics.test.mjs engine.test.mjs analytics.test.mjs collaboration.test.mjs assetModel.test.mjs
+
+✔ empty overview (7.724653ms)
+✔ aggregate and missing values (0.448425ms)
+✔ reference 13 steps, 4 AI, 5 drafts, duplicate coverage counted once (1.949333ms)
+✔ prefill only selected step; recover legacy malformed list (0.349125ms)
+✔ clean client receives latest saved server changes (2.323556ms)
+✔ unsaved draft survives unchanged remote snapshot (0.188413ms)
+✔ conflicting remote change preserves local draft and pauses saving (0.370617ms)
+✔ final pasted asset is distinct from generated prompt (1.300021ms)
+✔ prompt dynamic brief (2.327683ms)
+✔ skill dynamic brief (0.323466ms)
+✔ agent dynamic brief (0.163385ms)
+✔ form dynamic brief (0.154703ms)
+✔ sharepoint dynamic brief (0.193861ms)
+✔ Romanian brief isolates final text and clarifies scope (0.778541ms)
+✔ v1.5 prompt en deterministic scope and contract (1.086245ms)
+✔ v1.5 prompt ro deterministic scope and contract (0.516437ms)
+✔ v1.5 skill en deterministic scope and contract (0.267763ms)
+✔ v1.5 skill ro deterministic scope and contract (0.354053ms)
+✔ v1.5 agent en deterministic scope and contract (0.211448ms)
+✔ v1.5 agent ro deterministic scope and contract (0.243627ms)
+✔ v1.5 sharepoint en deterministic scope and contract (1.62808ms)
+✔ v1.5 sharepoint ro deterministic scope and contract (0.168413ms)
+✔ v1.5 form en deterministic scope and contract (0.177707ms)
+✔ v1.5 form ro deterministic scope and contract (1.115608ms)
+✔ v1.5 missing sources, product and scope warnings, no fabricated defaults (0.553162ms)
+✔ v1.5 structured data boundaries and schedule relevance (0.335034ms)
+✔ reference identical inputs (1.524344ms)
+✔ unknown efficiency is not assumed (0.334593ms)
+✔ empty steps (0.190767ms)
+✔ 0 and 100 percent efficiency (0.243136ms)
+✔ 13 valid steps allowed; validation separate (1.231383ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 158.884004
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> the-buildout@1.5.0-rc.1 test:sql
+> node tests/sql-smoke.mjs
+
+PASS 001_core.sql
+PASS 002_management.sql
+PASS 003_reporting.sql
+PASS 004_hardening.sql
+PASS 005_release.sql
+PASS 006_api_permissions.sql
+PASS 007_collaboration.sql
+PASS 008_studio_workflow.sql
+PASS 007 rerun
+PASS 008 rerun
+PASS revision guard and stale update
+PASS duplicate with new columns
+PASS learner cannot forge reply
+PASS other team cannot read scenario/help
+PASS team context scoped
+PASS facilitator response visible to learner
+PASS v1.2 guidance, reorder/stale rejection, archive, scoped delete
+PASS v1.4 explicit grant and revoke, participant reassignment, copy without assets
+PASS v1.4 explicit roles, draft workshop, scoped roster, transactional copy, legacy return, archive and restore
+PASS v1.5 imported snapshot and coverage, cross-team isolation, archived claim, wizard mode
+PASS v1.5 catalog free/exclusive, idempotent claim, privacy, withdrawal, migration rerun
