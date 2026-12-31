@@ -55,3 +55,6 @@ Pachet de acceptanță, documentație actualizată, restricții SQL suplimentare
 
 ## v1.1 RC — Studio
 Interfață distinctă responsive, navigare explicită, i18n, identitate, generator cu previzualizare și export separat, raport vizual, analytics, revizii optimiste și răspunsuri facilitator. Migrarea 007 aditivă, compatibilă cu 006. Vezi REGISTRU_v1.1.md pentru limite.
+
+## v1.5 RC — 31.12.2026
+Requirements 56–62: aligned workshop and comparison layouts; autonomous workshop catalog; visible frequency choices; compact workflow editor; quick/advanced solution editor; expanded five-type contextual generator. Migration 010 additive. Local deterministic and SQL smoke tests are not tenant acceptance.

@@ -16,3 +16,6 @@ Consultă ACTUALIZARE_v1.2.md, QA_v1.2.md și docs/STATUS_v1.2.md. Manuale actua
 
 ## v1.4 RC
 Installation: ACTUALIZARE_v1.4.md. QA: QA_v1.4.md. Requirements: docs/MASTER_v1.4.md. Migration 009 required; test on staging first.
+
+## v1.5 RC
+For update from v1.4 see [ACTUALIZARE_v1.5.md](ACTUALIZARE_v1.5.md) and [QA_v1.5.md](QA_v1.5.md). Catalog selection and contextual solution generation require migration 010. Use an isolated test project, never run preview tests against production.
